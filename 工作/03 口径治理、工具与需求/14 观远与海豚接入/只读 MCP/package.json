@@ -1,0 +1,25 @@
+{
+  "name": "@jetcredit/guandata-bi-metadata-mcp",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Guandata BI metadata service exposed through MCP.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build:stdio && npm run build:http",
+    "build:stdio": "esbuild src/server.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.mjs",
+    "build:http": "esbuild src/http-server.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/http-server.mjs",
+    "start:http": "node dist/http-server.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

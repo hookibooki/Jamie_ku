@@ -1,0 +1,197 @@
+<div id="jet-onboarding-buttons">
+  <div class="jet-screens">
+    <section class="jet-screen" aria-labelledby="jet-start-title">
+      <header class="jet-screen-head">
+        <h3 id="jet-start-title">初始进件</h3>
+        <p>Il tuo prestito inizia qui</p>
+      </header>
+      <dl class="jet-fields">
+        <div>
+          <dt>Dettagli del prestito <span>借款方案</span></dt>
+          <dd>申请金额与月供</dd>
+        </div>
+        <div>
+          <dt>Codice fiscale <span>意大利税号</span></dt>
+          <dd>示例已填写</dd>
+        </div>
+        <div>
+          <dt>E-mail <span>邮箱</span></dt>
+          <dd>示例已填写</dd>
+        </div>
+      </dl>
+      <button class="jet-continue" type="button" data-action="start" aria-label="初始进件页的 Continua，继续">Continua <span>继续</span></button>
+    </section>
+
+    <svg class="jet-connector" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+      <defs>
+        <marker id="jet-onboarding-arrow" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10">
+          <path d="M1 1L8 5 1 9" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <line class="jet-across" x1="1" y1="50%" x2="95%" y2="50%" marker-end="url(#jet-onboarding-arrow)"/>
+      <line class="jet-down" x1="50%" y1="1" x2="50%" y2="95%" marker-end="url(#jet-onboarding-arrow)"/>
+    </svg>
+
+    <section class="jet-screen" aria-labelledby="jet-work-title">
+      <header class="jet-screen-head">
+        <h3 id="jet-work-title">工作信息</h3>
+        <p>Situazione lavorativa</p>
+      </header>
+      <dl class="jet-fields">
+        <div>
+          <dt>Posizione lavorativa <span>就业类型</span></dt>
+          <dd>雇员</dd>
+        </div>
+        <div>
+          <dt>Professione <span>职业</span></dt>
+          <dd>餐厅员工</dd>
+        </div>
+        <div>
+          <dt>Reddito mensile netto <span>税后月收入</span></dt>
+          <dd>€1.700</dd>
+        </div>
+      </dl>
+      <button class="jet-continue" type="button" data-action="work" aria-label="工作信息页的 Continua，继续">Continua <span>继续</span></button>
+    </section>
+  </div>
+
+  <div class="jet-result" role="status" aria-live="polite">
+    <strong id="jet-action-title">点任意一页的 Continua</strong>
+    <span id="jet-action-detail"></span>
+  </div>
+</div>
+
+<style>
+  #jet-onboarding-buttons {
+    --jet-paper: light-dark(#fff9ee, #24201c);
+    --jet-banner: light-dark(#eee4d2, #332c25);
+    --jet-ink: light-dark(#302419, #f3e7d6);
+    --jet-secondary: light-dark(#675749, #c8b7a4);
+    --jet-line: light-dark(#ccbba6, #625347);
+    --jet-action: light-dark(#633b28, #eac1a3);
+    --jet-action-ink: light-dark(#fff8ed, #362119);
+    display: grid;
+    gap: 14px;
+    color: var(--jet-ink);
+    font: 400 14px/1.45 system-ui, sans-serif;
+  }
+  #jet-onboarding-buttons * { box-sizing: border-box; }
+  #jet-onboarding-buttons .jet-screens {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  #jet-onboarding-buttons .jet-screen {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--jet-line);
+    border-radius: 18px;
+    background: var(--jet-paper);
+  }
+  #jet-onboarding-buttons .jet-screen-head {
+    padding: 15px 16px;
+    background: var(--jet-banner);
+  }
+  #jet-onboarding-buttons h3,
+  #jet-onboarding-buttons p,
+  #jet-onboarding-buttons dl,
+  #jet-onboarding-buttons dd { margin: 0; }
+  #jet-onboarding-buttons h3 { font: 500 18px/1.35 system-ui, sans-serif; }
+  #jet-onboarding-buttons .jet-screen-head p {
+    margin-top: 3px;
+    color: var(--jet-secondary);
+  }
+  #jet-onboarding-buttons .jet-fields {
+    display: grid;
+    align-content: start;
+    padding: 2px 16px 10px;
+  }
+  #jet-onboarding-buttons .jet-fields div {
+    display: grid;
+    gap: 3px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--jet-line);
+  }
+  #jet-onboarding-buttons .jet-fields dt { font-weight: 500; }
+  #jet-onboarding-buttons .jet-fields span {
+    display: block;
+    color: var(--jet-secondary);
+    font-weight: 400;
+  }
+  #jet-onboarding-buttons .jet-fields dd { overflow-wrap: anywhere; }
+  #jet-onboarding-buttons .jet-continue {
+    justify-self: stretch;
+    min-height: 44px;
+    margin: 3px 16px 15px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--jet-action);
+    color: var(--jet-action-ink);
+    font: 500 14px/1.4 system-ui, sans-serif;
+  }
+  #jet-onboarding-buttons .jet-continue span { margin-inline-start: 4px; }
+  #jet-onboarding-buttons .jet-screen[data-selected] { border-color: var(--jet-action); }
+  #jet-onboarding-buttons .jet-connector {
+    display: block;
+    align-self: center;
+    justify-self: center;
+    width: 28px;
+    height: 17px;
+    color: var(--jet-secondary);
+  }
+  #jet-onboarding-buttons .jet-down { display: none; }
+  #jet-onboarding-buttons .jet-result {
+    display: grid;
+    gap: 3px;
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--jet-line);
+  }
+  #jet-onboarding-buttons .jet-result strong { font-weight: 500; }
+  #jet-onboarding-buttons .jet-result span:empty { display: none; }
+  @media (max-width: 485px) {
+    #jet-onboarding-buttons .jet-screens { grid-template-columns: minmax(0, 1fr); }
+    #jet-onboarding-buttons .jet-connector { width: 16px; height: 29px; }
+    #jet-onboarding-buttons .jet-across { display: none; }
+    #jet-onboarding-buttons .jet-down { display: inline; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('jet-onboarding-buttons');
+  const title = root.querySelector('#jet-action-title');
+  const detail = root.querySelector('#jet-action-detail');
+  const actions = {
+    start: {
+      title: '初始进件 · 提交第一组申请资料',
+      detail: '税号、邮箱与初始借款方案交给系统，由系统处理并返回下一步。'
+    },
+    work: {
+      title: '工作信息 · 提交申报的工作和收入',
+      detail: '就业情况和客户自己填的收入交给系统，作为评估还款能力的资料。'
+    }
+  };
+  const showAction = (key) => {
+    if (!Object.hasOwn(actions, key)) return;
+    const action = actions[key];
+    title.textContent = action.title;
+    detail.textContent = action.detail;
+    root.querySelector('[data-selected]')?.removeAttribute('data-selected');
+    root.querySelector(`[data-action="${key}"]`).closest('section').setAttribute('data-selected', '');
+  };
+  root.querySelectorAll('button[data-action]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.action;
+      showAction(key);
+      window.openai?.setWidgetState?.({ modelContent: { selectedPage: key } })?.catch(() => {});
+    });
+  });
+  showAction(window.openai?.widgetState?.modelContent?.selectedPage);
+  window.addEventListener('openai:set_globals', (event) => {
+    showAction(event.detail?.globals?.widgetState?.modelContent?.selectedPage);
+  });
+})();
+</script>

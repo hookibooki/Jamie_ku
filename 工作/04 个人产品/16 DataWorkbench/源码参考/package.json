@@ -1,0 +1,79 @@
+{
+  "name": "dataworkbench",
+  "version": "0.2.2",
+  "private": true,
+  "type": "module",
+  "description": "个人 Windows 数据开发工作台 · 工作流增量预览版",
+  "author": "DataWorkbench",
+  "license": "MIT",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "start": "electron .",
+    "test": "tsx --test tests/*.test.ts",
+    "test:desktop": "node scripts/smoke.mjs",
+    "test:workflow": "node scripts/workflow-smoke.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "dist": "npm run build && electron-builder --win nsis --x64",
+    "pack": "npm run build && electron-builder --win --dir --x64",
+    "test:workflow-interaction": "node scripts/workflow-interaction-smoke.mjs",
+    "test:canvas-drag": "node scripts/canvas-drag-smoke.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "4.7.0",
+    "@xyflow/react": "^12.12.0",
+    "lucide-react": "^0.577.0",
+    "monaco-editor": "0.57.0",
+    "mysql2": "^3.24.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "45.0.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.10",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "8.3.5"
+  },
+  "overrides": {
+    "dompurify": "3.4.17"
+  },
+  "build": {
+    "appId": "local.dataworkbench.desktop",
+    "productName": "DataWorkbench",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "resources/**/*"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "artifactName": "DataWorkbench-${version}-Setup-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "DataWorkbench"
+    }
+  }
+}

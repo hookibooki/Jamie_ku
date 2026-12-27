@@ -1,0 +1,50 @@
+CREATE TABLE `dwd_lps_web_source` (
+  `id` bigint NULL COMMENT "主键ID",
+  `user_no` text NULL COMMENT "用户名",
+  `device_id` text NULL COMMENT "设备指纹内码",
+  `inner_device_id` text NULL COMMENT "设备指纹外码",
+  `device_fid` text NULL COMMENT "设备指纹",
+  `utm_source` text NULL COMMENT "utm_source",
+  `utm_medium` text NULL COMMENT "utm_medium",
+  `utm_campaign` text NULL COMMENT "utm_campaign",
+  `utm_term` text NULL COMMENT "utm_term",
+  `utm_content` text NULL COMMENT "utm_content",
+  `utm_id` text NULL COMMENT "utm_id",
+  `click_id` text NULL COMMENT "click id",
+  `gbraid` text NULL COMMENT "gbraid",
+  `wbraid` text NULL COMMENT "wbraid",
+  `referrer` text NULL COMMENT "referrer",
+  `referrer_group` varchar(64) NULL COMMENT "页面分组(A/B/C/D1-D6及对应C后缀/E；兼容C1/WJ，其他OV；见referrer_group_rules.json)",
+  `scene` text NULL COMMENT "scene",
+  `install_version` text NULL,
+  `referrer_click_time` bigint NULL,
+  `app_install_time` bigint NULL,
+  `user_agent` text NULL COMMENT "ua",
+  `created_time` datetime(6) NULL COMMENT "创建时间",
+  `updated_time` datetime(6) NULL COMMENT "更新时间",
+  `created_by` text NULL COMMENT "创建人",
+  `updated_by` text NULL COMMENT "更新人",
+  `del_flag` boolean NULL COMMENT "删除标志(0:未删除,1:已删除)",
+  `client_type` text NULL COMMENT "设备类型 Android/iOS/H5（根据user_agent判断）",
+  `utm_group` text NULL,
+  `utm_account_id` text NULL,
+  `dt` date NULL,
+  `utm_source_new` varchar(50) NULL COMMENT "渠道大类(由utm_source清洗转换而来)"
+) ENGINE=OLAP
+DUPLICATE KEY(`id`)
+COMMENT 'WEB来源记录表'
+DISTRIBUTED BY HASH(`id`) BUCKETS AUTO
+PROPERTIES (
+"replication_allocation" = "tag.location.default: 1",
+"min_load_replica_num" = "-1",
+"is_being_synced" = "false",
+"storage_medium" = "hdd",
+"storage_format" = "V2",
+"inverted_index_storage_format" = "V2",
+"compression" = "LZ4F",
+"light_schema_change" = "true",
+"disable_auto_compaction" = "false",
+"enable_single_replica_compaction" = "false",
+"group_commit_interval_ms" = "10000",
+"group_commit_data_bytes" = "134217728"
+);

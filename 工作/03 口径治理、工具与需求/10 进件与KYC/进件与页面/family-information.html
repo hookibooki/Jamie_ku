@@ -1,0 +1,132 @@
+<div id="jet-family-lesson">
+  <section class="family-screen" aria-labelledby="jet-family-title">
+    <header>
+      <h3 id="jet-family-title">家庭信息</h3>
+      <p>Informazioni Familiari</p>
+    </header>
+    <dl class="family-fields">
+      <div>
+        <dt>居住类型 <span>Tipologia di abitazione</span></dt>
+        <dd>租房</dd>
+      </div>
+      <div>
+        <dt>婚姻状态 <span>Stato civile</span></dt>
+        <dd>已婚</dd>
+      </div>
+      <div>
+        <dt>家庭成员人数 <span>Componenti del nucleo familiare · 包括本人</span></dt>
+        <dd>3 人</dd>
+      </div>
+      <div>
+        <dt>有收入的家庭成员人数 <span>Componenti familiari con reddito · 包括有收入的本人</span></dt>
+        <dd>2 人</dd>
+      </div>
+    </dl>
+    <button id="jet-family-continue" type="button" aria-controls="jet-family-result">Continua（继续）</button>
+  </section>
+  <section class="family-explainer" aria-labelledby="jet-family-example">
+    <h3 id="jet-family-example">以三口之家为例</h3>
+    <ul class="family-people">
+      <li><span>客户本人</span><strong>有收入</strong></li>
+      <li><span>伴侣</span><strong>有收入</strong></li>
+      <li><span>孩子</span><span class="family-secondary">无收入</span></li>
+    </ul>
+    <p id="jet-family-result" role="status" aria-live="polite">点「继续」查看这个按钮提交了什么。</p>
+  </section>
+</div>
+
+<style>
+  #jet-family-lesson {
+    --family-paper: light-dark(#fff9ee, #24201c);
+    --family-banner: light-dark(#eee4d2, #332c25);
+    --family-ink: light-dark(#302419, #f3e7d6);
+    --family-secondary: light-dark(#675749, #c8b7a4);
+    --family-line: light-dark(#ccbba6, #625347);
+    --family-action: light-dark(#633b28, #eac1a3);
+    --family-action-ink: light-dark(#fff8ed, #362119);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 20px;
+    align-items: start;
+    color: var(--family-ink);
+    font: 400 14px/1.45 system-ui, sans-serif;
+  }
+  #jet-family-lesson * { box-sizing: border-box; }
+  #jet-family-lesson h3,
+  #jet-family-lesson p,
+  #jet-family-lesson dl,
+  #jet-family-lesson dd { margin: 0; }
+  #jet-family-lesson h3 { font: 500 18px/1.35 system-ui, sans-serif; }
+  #jet-family-lesson .family-screen {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--family-line);
+    border-radius: 18px;
+    background: var(--family-paper);
+  }
+  #jet-family-lesson header {
+    display: grid;
+    gap: 3px;
+    padding: 14px 16px;
+    background: var(--family-banner);
+  }
+  #jet-family-lesson header p,
+  #jet-family-lesson .family-secondary { color: var(--family-secondary); }
+  #jet-family-lesson .family-fields { padding: 3px 16px 9px; }
+  #jet-family-lesson .family-fields div {
+    display: grid;
+    gap: 3px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--family-line);
+  }
+  #jet-family-lesson dt { font-weight: 500; }
+  #jet-family-lesson dt span {
+    display: block;
+    color: var(--family-secondary);
+    font-weight: 400;
+  }
+  #jet-family-lesson button {
+    min-height: 44px;
+    margin: 3px 16px 15px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--family-action);
+    color: var(--family-action-ink);
+    font: 500 14px/1.4 system-ui, sans-serif;
+  }
+  #jet-family-lesson .family-explainer { padding-block-start: 10px; }
+  #jet-family-lesson .family-people {
+    display: grid;
+    margin: 7px 0 15px;
+    padding: 0;
+    list-style: none;
+  }
+  #jet-family-lesson .family-people li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--family-line);
+  }
+  #jet-family-lesson strong { font-weight: 500; }
+  #jet-family-lesson [role="status"] {
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--family-line);
+  }
+  @media (max-width: 540px) {
+    #jet-family-lesson { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #jet-family-lesson .family-explainer { padding-block-start: 0; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('jet-family-lesson');
+  const result = root.querySelector('#jet-family-result');
+  root.querySelector('#jet-family-continue').addEventListener('click', () => {
+    result.textContent = '提交居住和婚姻状态，以及家庭 3 人、其中 2 人有收入的信息。';
+  });
+})();
+</script>
